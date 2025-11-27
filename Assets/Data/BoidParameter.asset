@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d43883eea7dd045b133fd5b5a1ae09, type: 3}
+  m_Name: BoidParameter
+  m_EditorClassIdentifier: Assembly-CSharp::BoidParameter
+  maxSpeed: 1
+  maxForce: 0.1
+  neighborhoodRadius: 3
+  separationRadius: 1
+  separationAmount: 1
+  cohesionAmount: 1
+  alignmentAmount: 1
