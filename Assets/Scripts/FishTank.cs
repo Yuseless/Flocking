@@ -1,4 +1,6 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.UIElements;
 
 public class FishTank : MonoBehaviour
 {
@@ -12,23 +14,35 @@ public class FishTank : MonoBehaviour
     [SerializeField]
     private int SpawningCount;
 
-    private Fish[] fishes = null;
+    public List<Fish> fishes;
+    public Camera MyCamera;
 
     private void Start()
     {
-        fishes = new Fish[SpawningCount];
+        /*
         for (int i = 0; i < SpawningCount; i++)
         {
-            GameObject fishInstance = Instantiate(fishPrefab, transform);
-            fishInstance.gameObject.name = $"Fish {System.Guid.NewGuid()}";
-            fishes[i] = fishInstance.GetComponent<Fish>();
+            CreateFish(transform.position);
         }
+        */
+    }
+
+    public void CreateFish(Vector3 SpawnPoint)
+    {
+        GameObject fishInstance = Instantiate(fishPrefab,SpawnPoint,transform.rotation,transform);
+        fishInstance.gameObject.name = $"Fish {System.Guid.NewGuid()}";
+        fishes.Add(fishInstance.GetComponent<Fish>());
     }
 
     private void LateUpdate()
-    {
+    {  
+        if (Input.GetMouseButton(0))
+        {
+            Vector3 mousepositionOnScreen = MyCamera.ScreenToWorldPoint(Input.mousePosition);
+            CreateFish(mousepositionOnScreen);
+        }
         // Loop around out of bound fishes.
-        int fishesCount = fishes.Length;
+        int fishesCount = fishes.Count;
         for (int i = 0; i < fishesCount; i++)
         {
             Fish fish = fishes[i];
@@ -58,6 +72,7 @@ public class FishTank : MonoBehaviour
 
             fish.transform.localPosition = position;
         }
+      
     }
 
     private void OnDrawGizmosSelected()
